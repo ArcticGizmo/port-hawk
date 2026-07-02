@@ -9,8 +9,7 @@
             <views:FileTab />
         </TabItem>
         <TabItem Header="Ports">
-            <views:ResultsView x:Name="PortsResults" Margin="0,12,0,0"
-                               IdleMessage="Enter a port number to see which processes are using it." />
+            <views:PortTab />
         </TabItem>
     </TabControl>
 </Window>

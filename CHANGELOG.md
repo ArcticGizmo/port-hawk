@@ -15,3 +15,6 @@
   Restart Manager. Includes a debounced path-autocomplete textbox, File/Folder Explorer pickers,
   and validation. Kill button present but wired up in Phase 5. Restart Manager and autocomplete
   covered by tests (locking a real file to confirm detection).
+- Ports tab: enter a port and see which processes are using it (TCP + UDP, IPv4 + IPv6) via the
+  iphlpapi extended tables, one row per PID with combined protocol/state descriptors, plus range
+  validation. Covered by tests that bind a real TCP listener and UDP socket.

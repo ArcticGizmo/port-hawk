@@ -9,7 +9,9 @@ public class FileTabViewModel : ProcessListTabViewModel
     string _path = "";
     public string Path { get => _path; set => SetProperty(ref _path, value); }
 
-    protected override string EmptyResultMessage => "No processes currently have this file or folder open.";
+    protected override string EmptyResultMessage => Directory.Exists(Path?.Trim() ?? "")
+        ? "No processes are holding a file inside this folder open."
+        : "No processes currently have this file open.";
 
     protected override bool TryValidate(out string error)
     {

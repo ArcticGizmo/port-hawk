@@ -7,7 +7,7 @@
 
 Port Hawk answers two questions and lets you act on the answer:
 
-- **Files** — which processes have a handle open on a given file or folder?
+- **Files** — which processes have a given file open (or, for a folder, are holding any file inside it)?
 - **Ports** — which processes are using a given port?
 
 Each result shows the process (icon, name, PID, executable path, owning user) with a **Kill**
@@ -17,7 +17,9 @@ Port Hawk relaunches itself under UAC just for that one kill, so the app itself 
 ## Using it
 
 - **Files tab** — type a path (with filesystem autocomplete), or use **File…** / **Folder…** to
-  browse. Press **Enter** or click **Search**. Detection uses the Windows Restart Manager.
+  browse. Press **Enter** or click **Search**. Detection uses the Windows Restart Manager. Picking a
+  folder scans the files inside it (recursively), so it finds the process locking a file in the
+  folder — the Restart Manager can't report a process merely holding the directory handle itself.
 - **Ports tab** — enter a port (1–65535) and search. Covers TCP and UDP over IPv4 and IPv6; each
   process is listed once with its protocol/state.
 - **Kill** — click Kill, confirm in the dialog, and the list refreshes once the process is gone.

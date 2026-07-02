@@ -33,6 +33,6 @@
                            ItemsSource="{Binding Results}"
                            State="{Binding State}"
                            EmptyMessage="{Binding StatusMessage}"
-                           IdleMessage="Enter a file or folder path to see which processes have it open." />
+                           IdleMessage="Enter a file to see which processes have it open, or a folder to find processes holding any file inside it." />
     </Grid>
 </UserControl>

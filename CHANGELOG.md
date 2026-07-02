@@ -27,3 +27,6 @@
 - Shell: replaced the top `TabControl` (whose default light chrome broke the dark theme) with an
   otter-style left navigation rail and swappable content — fully custom, no stock-control chrome.
   Tinted the Win11 window border to match the dark theme.
+- Fix: folder scans failed with "RmGetList failed (error 5)" — the Restart Manager rejects directory
+  paths. Folders now enumerate the files inside them (recursively, capped) and register those, so a
+  folder scan finds the process locking any file within it.

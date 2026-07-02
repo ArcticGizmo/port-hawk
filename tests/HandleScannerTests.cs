@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
 using PortHawk.Services;
 using Xunit;
 using Xunit.Abstractions;
@@ -58,6 +59,37 @@ public class HandleScannerTests
         finally
         {
             Directory.Delete(dir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void FindProcessesUsing_AnotherProcessWithCwdInFolder_IsFound()
+    {
+        string dir = Directory.CreateTempSubdirectory("porthawk_cwd").FullName;
+        // A running process keeps an open handle to its current directory. Start one parked in the
+        // folder — the classic "can't delete this folder, a terminal is in it" case.
+        var psi = new ProcessStartInfo("cmd.exe", "/c ping -n 20 127.0.0.1 > NUL")
+        {
+            WorkingDirectory = dir,
+            CreateNoWindow = true,
+            UseShellExecute = false,
+        };
+        var child = Process.Start(psi)!;
+        try
+        {
+            Thread.Sleep(400); // let it settle
+
+            var matches = HandleScanner.FindProcessesUsing(dir);
+            _out.WriteLine($"child={child.Id}; matches: " +
+                string.Join(", ", matches.Select(m => $"{m.Pid}(self={m.IsTargetItself})")));
+            Assert.Contains(matches, m => m.Pid == child.Id && m.IsTargetItself);
+        }
+        finally
+        {
+            if (!child.HasExited) child.Kill();
+            child.WaitForExit(3000); // release the cwd handle before we delete the folder
+            child.Dispose();
+            try { Directory.Delete(dir, recursive: true); } catch { /* best-effort cleanup */ }
         }
     }
 

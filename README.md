@@ -17,9 +17,11 @@ Port Hawk relaunches itself under UAC just for that one kill, so the app itself 
 ## Using it
 
 - **Files tab** — type a path (with filesystem autocomplete), or use **File…** / **Folder…** to
-  browse. Press **Enter** or click **Search**. Detection uses the Windows Restart Manager. Picking a
-  folder scans the files inside it (recursively), so it finds the process locking a file in the
-  folder — the Restart Manager can't report a process merely holding the directory handle itself.
+  browse. Press **Enter** or click **Search**. Files are checked via the Windows Restart Manager.
+  For a folder, Port Hawk both scans the files inside it (Restart Manager) **and** runs a
+  system-wide handle scan to find a process merely holding the folder open (a terminal parked
+  there, an editor, a server's working directory) — those rows are tagged "Holds this folder open".
+  Handles owned by other users or SYSTEM are only visible when Port Hawk runs as administrator.
 - **Ports tab** — enter a port (1–65535) and search. Covers TCP and UDP over IPv4 and IPv6; each
   process is listed once with its protocol/state.
 - **Kill** — click Kill, confirm in the dialog, and the list refreshes once the process is gone.

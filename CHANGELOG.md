@@ -30,3 +30,8 @@
 - Fix: folder scans failed with "RmGetList failed (error 5)" — the Restart Manager rejects directory
   paths. Folders now enumerate the files inside them (recursively, capped) and register those, so a
   folder scan finds the process locking any file within it.
+- Directory-handle detection: a new system-wide handle scan (à la Sysinternals `handle.exe`) finds a
+  process merely holding a folder open — a terminal parked there, an editor, a server's working
+  directory — which the Restart Manager can't report. Rows for those are tagged "Holds this folder
+  open". Same-user processes need no elevation; each object-name query is timeout-guarded so a
+  pathological handle can't hang the scan.

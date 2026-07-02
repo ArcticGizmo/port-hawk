@@ -8,3 +8,6 @@
 - Reusable `ProcessRow` (icon, name, PID, path, owning user, Kill button) and `ResultsView`
   (idle / loading / empty / results states). Minimal MVVM helpers (`ObservableObject`,
   `RelayCommand`) and value converters.
+- `ProcessInspector`: resolves a PID to its executable path (`QueryFullProcessImageName`), owning
+  user (token SID → account), and cached icon, degrading gracefully when a field can't be read.
+  Covered by unit tests against the current process.

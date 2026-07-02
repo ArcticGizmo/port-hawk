@@ -1,23 +1,53 @@
 <h1 align="center">Port Hawk</h1>
+<p align="center">
+ <img src="./src/icon.png" width="120" />
+</p>
 
 ## Find what's holding your file or port — and kill it
 
 Port Hawk answers two questions and lets you act on the answer:
 
-- **Which processes have a handle open on this file or folder?**
-- **Which processes are using this port?**
+- **Files** — which processes have a handle open on a given file or folder?
+- **Ports** — which processes are using a given port?
 
-Each result shows the process (icon, name, PID, executable path, owning user) with an option to
-terminate it — elevating only when a kill requires admin rights.
+Each result shows the process (icon, name, PID, executable path, owning user) with a **Kill**
+button. Terminating a process owned by another user or SYSTEM prompts for elevation on demand —
+Port Hawk relaunches itself under UAC just for that one kill, so the app itself stays unelevated.
 
-> Windows desktop app (WPF / .NET 10). Work in progress — see [plan.md](plan.md) for the roadmap.
+## Using it
+
+- **Files tab** — type a path (with filesystem autocomplete), or use **File…** / **Folder…** to
+  browse. Press **Enter** or click **Search**. Detection uses the Windows Restart Manager.
+- **Ports tab** — enter a port (1–65535) and search. Covers TCP and UDP over IPv4 and IPv6; each
+  process is listed once with its protocol/state.
+- **Kill** — click Kill, confirm in the dialog, and the list refreshes once the process is gone.
+- **Shortcuts** — **Enter** searches; **F5** refreshes the current tab.
+
+Window size/position and the last-used tab are remembered between runs.
 
 ## Development
 
-Run it locally:
+.NET 10 WPF app. Run it locally:
 
 ```
 dotnet run --project src\PortHawk.csproj
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for release history.
+Run the tests (Restart Manager, port lookup, process inspection, and kill paths are all exercised
+against real OS resources):
+
+```
+dotnet test tests\PortHawk.Tests.csproj
+```
+
+## Publishing
+
+`publish.bat` produces a self-contained `win-x64` build and packages a Velopack release into
+`releases\`. The packaging step needs the Velopack CLI:
+
+```
+dotnet tool install -g vpk
+publish.bat [version]
+```
+
+See [CHANGELOG.md](CHANGELOG.md) for release history and [plan.md](plan.md) for the design.

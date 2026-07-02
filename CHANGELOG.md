@@ -22,3 +22,5 @@
   `ProcessKiller`, which elevates on demand — a denied kill relaunches Port Hawk with
   `--kill <pid>` under UAC so only the kill runs as admin. Successful kills refresh the list.
   Direct-kill and command-line paths covered by tests.
+- Polish: app icon, remembered window placement and last-used tab, and an F5 refresh shortcut.
+  Verified the self-contained `win-x64` publish produces a runnable build.

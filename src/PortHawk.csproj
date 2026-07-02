@@ -10,8 +10,12 @@
     <RootNamespace>PortHawk</RootNamespace>
     <Product>Port Hawk</Product>
     <AssemblyTitle>Port Hawk</AssemblyTitle>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Velopack" Version="1.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icon.png" />
   </ItemGroup>
 </Project>

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Interop;
 
 namespace PortHawk;
@@ -18,6 +19,14 @@ public partial class MainWindow : Window
         Closing += OnClosing;
     }
 
+    // Swaps the visible view when the nav selection changes.
+    void Nav_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        bool files = Nav.SelectedIndex != 1;
+        FilesView.Visibility = files ? Visibility.Visible : Visibility.Collapsed;
+        PortsView.Visibility = files ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     void RestorePlacement()
     {
         if (_settings.Width is > 0 && _settings.Height is > 0)
@@ -33,8 +42,9 @@ public partial class MainWindow : Window
         }
         if (_settings.Maximized) WindowState = WindowState.Maximized;
 
-        if (_settings.TabIndex >= 0 && _settings.TabIndex < Tabs.Items.Count)
-            Tabs.SelectedIndex = _settings.TabIndex;
+        Nav.SelectedIndex = _settings.TabIndex >= 0 && _settings.TabIndex < Nav.Items.Count
+            ? _settings.TabIndex
+            : 0;
     }
 
     // Guard against restoring onto a monitor that's no longer attached.
@@ -54,7 +64,7 @@ public partial class MainWindow : Window
         _settings.Width = bounds.Width;
         _settings.Height = bounds.Height;
         _settings.Maximized = WindowState == WindowState.Maximized;
-        _settings.TabIndex = Tabs.SelectedIndex;
+        _settings.TabIndex = Nav.SelectedIndex;
         _settings.Save();
     }
 

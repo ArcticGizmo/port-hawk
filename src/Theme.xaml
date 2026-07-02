@@ -209,47 +209,37 @@
         </Setter>
     </Style>
 
-    <!-- ── TabControl / TabItem ────────────────────────────────────────────── -->
-    <Style TargetType="TabControl">
-        <Setter Property="Background" Value="{StaticResource FormBg}" />
-        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+    <!-- ── Left navigation rail (otter-style; replaces a native TabControl) ──── -->
+    <Style x:Key="NavList" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="TabControl">
-                    <Grid Background="{TemplateBinding Background}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <TabPanel Grid.Row="0" IsItemsHost="True" Panel.ZIndex="1"
-                                  Background="Transparent" Margin="0,0,0,8" />
-                        <Border Grid.Row="1" Background="{TemplateBinding Background}">
-                            <ContentPresenter ContentSource="SelectedContent" />
-                        </Border>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
     </Style>
 
-    <Style TargetType="TabItem">
+    <Style x:Key="NavListItem" TargetType="ListBoxItem">
         <Setter Property="Foreground" Value="{StaticResource Muted}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="border" Padding="14,8" Margin="0,0,4,0"
-                            BorderThickness="0,0,0,2" BorderBrush="Transparent">
-                        <ContentPresenter ContentSource="Header" />
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="border" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="3,0,0,0"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource FormBg}" />
                             <Setter Property="Foreground" Value="{StaticResource Fg}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource Title}" />
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource FormBg}" />
                             <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Accent}" />
+                            <Setter Property="Foreground" Value="{StaticResource Title}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

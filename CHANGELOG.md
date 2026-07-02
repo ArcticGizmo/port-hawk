@@ -24,5 +24,6 @@
   Direct-kill and command-line paths covered by tests.
 - Polish: app icon, remembered window placement and last-used tab, and an F5 refresh shortcut.
   Verified the self-contained `win-x64` publish produces a runnable build.
-- Fix: the `TabControl` header strip rendered with the default light chrome, breaking the dark
-  theme. Replaced it with a custom dark template and tinted the Win11 window border to match.
+- Shell: replaced the top `TabControl` (whose default light chrome broke the dark theme) with an
+  otter-style left navigation rail and swappable content — fully custom, no stock-control chrome.
+  Tinted the Win11 window border to match the dark theme.

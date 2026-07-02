@@ -2,14 +2,38 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:PortHawk.Views"
-        Title="Port Hawk" Height="600" Width="820"
-        Icon="icon.png" WindowStartupLocation="CenterScreen">
-    <TabControl x:Name="Tabs" Margin="12">
-        <TabItem Header="Files">
-            <views:FileTab />
-        </TabItem>
-        <TabItem Header="Ports">
-            <views:PortTab />
-        </TabItem>
-    </TabControl>
+        Title="Port Hawk" Height="600" Width="860"
+        Icon="icon.png" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource FormBg}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left navigation rail -->
+        <Border Grid.Column="0" Width="188" Background="{StaticResource NavBg}">
+            <DockPanel>
+                <!-- Brand header -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="16,18,16,20">
+                    <Image Source="icon.png" Width="24" Height="24" />
+                    <TextBlock Text="Port Hawk" Style="{StaticResource TitleText}" FontSize="16"
+                               VerticalAlignment="Center" Margin="10,0,0,0" />
+                </StackPanel>
+
+                <ListBox x:Name="Nav" Style="{StaticResource NavList}"
+                         ItemContainerStyle="{StaticResource NavListItem}"
+                         SelectionChanged="Nav_SelectionChanged">
+                    <ListBoxItem Content="Files" />
+                    <ListBoxItem Content="Ports" />
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Content area: both views live here; the nav toggles which is visible -->
+        <Grid Grid.Column="1" Margin="18,12,18,16">
+            <views:FileTab x:Name="FilesView" />
+            <views:PortTab x:Name="PortsView" Visibility="Collapsed" />
+        </Grid>
+    </Grid>
 </Window>

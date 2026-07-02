@@ -18,3 +18,7 @@
 - Ports tab: enter a port and see which processes are using it (TCP + UDP, IPv4 + IPv6) via the
   iphlpapi extended tables, one row per PID with combined protocol/state descriptors, plus range
   validation. Covered by tests that bind a real TCP listener and UDP socket.
+- Kill support: a confirmation dialog (icon, name, PID, path, user) then termination via
+  `ProcessKiller`, which elevates on demand — a denied kill relaunches Port Hawk with
+  `--kill <pid>` under UAC so only the kill runs as admin. Successful kills refresh the list.
+  Direct-kill and command-line paths covered by tests.

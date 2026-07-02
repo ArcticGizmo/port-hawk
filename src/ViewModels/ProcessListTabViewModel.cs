@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Input;
 using PortHawk.Mvvm;
 using PortHawk.Services;
+using PortHawk.Views;
 
 namespace PortHawk.ViewModels;
 
@@ -93,12 +94,29 @@ public abstract class ProcessListTabViewModel : ObservableObject
         return row;
     }
 
-    /// <summary>Handles a Kill click. The termination itself is wired up in Phase 5.</summary>
-    protected virtual void OnKillRequested(ProcessRowViewModel row)
+    /// <summary>
+    /// Handles a Kill click: confirm, terminate (elevating on demand), then refresh on success.
+    /// </summary>
+    async void OnKillRequested(ProcessRowViewModel row)
     {
-        // Placeholder until Phase 5 adds confirmation + elevate-on-demand kill.
-    }
+        var owner = Application.Current.MainWindow;
+        var dialog = new KillConfirmationWindow(row) { Owner = owner };
+        if (dialog.ShowDialog() != true) return;
 
-    /// <summary>Re-runs the current search (used after a kill).</summary>
-    protected void Refresh() => Application.Current.Dispatcher.InvokeAsync(async () => await RunSearchAsync());
+        var outcome = await Task.Run(() => ProcessKiller.Kill(row.Pid));
+        switch (outcome)
+        {
+            case KillOutcome.Success:
+            case KillOutcome.AlreadyGone:
+                await RunSearchAsync(); // reflect that the process is gone
+                break;
+            case KillOutcome.Cancelled:
+                break; // user declined the UAC prompt; leave the list as-is
+            case KillOutcome.Failed:
+                MessageBox.Show(owner,
+                    $"Couldn't terminate {row.DisplayName} (PID {row.Pid}).",
+                    "Port Hawk", MessageBoxButton.OK, MessageBoxImage.Warning);
+                break;
+        }
+    }
 }

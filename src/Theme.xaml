@@ -212,7 +212,25 @@
     <!-- ── TabControl / TabItem ────────────────────────────────────────────── -->
     <Style TargetType="TabControl">
         <Setter Property="Background" Value="{StaticResource FormBg}" />
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
         <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TabPanel Grid.Row="0" IsItemsHost="True" Panel.ZIndex="1"
+                                  Background="Transparent" Margin="0,0,0,8" />
+                        <Border Grid.Row="1" Background="{TemplateBinding Background}">
+                            <ContentPresenter ContentSource="SelectedContent" />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style TargetType="TabItem">

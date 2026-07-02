@@ -15,11 +15,19 @@ static class NativeMethods
     [DllImport("dwmapi.dll")]
     static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
+    const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+    const int DWMWA_BORDER_COLOR = 34; // Win11: COLORREF (0x00BBGGRR) for the window frame
+
     public static void UseDarkTitleBar(IntPtr hwnd)
     {
         int enabled = 1;
         // 20 = DWMWA_USE_IMMERSIVE_DARK_MODE on Win10 20H1+/Win11; 19 on earlier 20xx builds.
-        if (DwmSetWindowAttribute(hwnd, 20, ref enabled, sizeof(int)) != 0)
+        if (DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref enabled, sizeof(int)) != 0)
             DwmSetWindowAttribute(hwnd, 19, ref enabled, sizeof(int));
+
+        // Tint the window frame to match the dark content (FormBg #181820) instead of the default
+        // light border. Best-effort: no-ops on Windows 10. COLORREF is 0x00BBGGRR.
+        int border = 0x00201818; // COLORREF 0x00BBGGRR ≈ FormBg #181820
+        DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, ref border, sizeof(int));
     }
 }

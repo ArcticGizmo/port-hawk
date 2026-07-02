@@ -6,8 +6,7 @@
         WindowStartupLocation="CenterScreen">
     <TabControl Margin="12">
         <TabItem Header="Files">
-            <views:ResultsView x:Name="FilesResults" Margin="0,12,0,0"
-                               IdleMessage="Enter a file or folder path to see which processes have it open." />
+            <views:FileTab />
         </TabItem>
         <TabItem Header="Ports">
             <views:ResultsView x:Name="PortsResults" Margin="0,12,0,0"

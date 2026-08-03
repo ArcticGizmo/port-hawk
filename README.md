@@ -44,6 +44,18 @@ against real OS resources):
 dotnet test tests\PortHawk.Tests.csproj
 ```
 
+## Installing
+
+Install (or update) on Windows with the PowerShell one-liner:
+
+```powershell
+irm https://raw.githubusercontent.com/ArcticGizmo/port-hawk/main/install.ps1 | iex
+```
+
+It fetches the latest GitHub release, verifies `PortHawk-win-Setup.exe` against the published
+`SHA256SUMS.txt`, and runs the installer — per-user, no admin required. Pin a version with
+`$env:PORTHAWK_VERSION = '1.2.3'` before the pipe.
+
 ## Publishing
 
 `publish.bat` produces a self-contained `win-x64` build and packages a Velopack release into
@@ -54,4 +66,5 @@ dotnet tool install -g vpk
 publish.bat [version]
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for release history and [plan.md](plan.md) for the design.
+Releases are cut in CI by pushing a `v*` tag. See [docs/packaging.md](docs/packaging.md) for the full
+release process, [CHANGELOG.md](CHANGELOG.md) for release history, and [plan.md](plan.md) for the design.
